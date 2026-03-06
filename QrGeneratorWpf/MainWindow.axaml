@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="QrGeneratorWpf.MainWindow"
+        Title="Prototipos"
+        Width="520"
+        Height="500"
+        MinWidth="420"
+        MinHeight="420">
+  <Grid Margin="16" RowDefinitions="Auto,Auto,*,Auto">
+    <TextBlock Grid.Row="0"
+               Margin="0,0,0,10"
+               FontSize="24"
+               FontWeight="SemiBold"
+               Text="Prototipos disponibles" />
+
+    <TextBlock Grid.Row="1"
+               Margin="0,0,0,10"
+               Foreground="#5A5A5A"
+               Text="Selecciona un prototipo y abre la funcionalidad." />
+
+    <Border Grid.Row="2"
+            BorderBrush="#D0D0D0"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="8">
+      <ListBox x:Name="PrototypeListBox"
+               SelectionMode="Single"
+               DoubleTapped="PrototypeListBox_OnDoubleTapped"
+               SelectedIndex="0">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Border Margin="0,4,0,4" Padding="10" BorderBrush="#E3E3E3" BorderThickness="1" CornerRadius="6">
+              <StackPanel>
+                <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
+                <TextBlock Foreground="#666666" Text="{Binding Description}" />
+                <TextBlock Margin="0,4,0,0" Foreground="#8A8A8A" FontSize="12" Text="{Binding Category}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+
+    <Button Grid.Row="3"
+            Margin="0,12,0,0"
+            HorizontalAlignment="Stretch"
+            Padding="16,10"
+            Content="Abrir prototipo"
+            Click="OpenPrototype_OnClick" />
+  </Grid>
+</Window>

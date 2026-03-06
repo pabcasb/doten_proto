@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:render="clr-namespace:QrGeneratorWpf.Prototypes.Visor3D.Rendering"
+        x:Class="QrGeneratorWpf.Prototypes.Visor3D.Visor3DView"
+        Width="1260"
+        Height="820"
+        MinWidth="960"
+        MinHeight="680"
+        Title="Visor 3D (OBJ/glTF)">
+  <Grid Margin="12" ColumnDefinitions="290,10,*" RowDefinitions="*,30">
+    <Border Grid.Column="0" Grid.Row="0" BorderThickness="1" BorderBrush="#D0D0D0" CornerRadius="8" Padding="10">
+      <ScrollViewer>
+        <StackPanel Spacing="10">
+          <TextBlock FontSize="20" FontWeight="SemiBold" Text="Visor 3D (OBJ/glTF)" />
+
+          <Button Content="Cargar OBJ / glTF / GLB..." Click="LoadObj_OnClick" />
+
+          <TextBlock FontWeight="SemiBold" Text="Objetos en escena" />
+          <ListBox x:Name="ObjectListBox"
+                   Height="180"
+                   ItemsSource="{Binding Objects}"
+                   SelectedItem="{Binding SelectedObject, Mode=TwoWay}" />
+
+          <TextBlock FontWeight="SemiBold" Text="Modo herramienta" />
+          <Grid ColumnDefinitions="*,6,*,6,*">
+            <Button Grid.Column="0" Content="Select" Click="SelectMode_OnClick" />
+            <Button Grid.Column="2" Content="Move" Click="MoveMode_OnClick" />
+            <Button Grid.Column="4" Content="Rotate" Click="RotateMode_OnClick" />
+          </Grid>
+          <Button Content="Scale" Click="ScaleMode_OnClick" />
+
+          <TextBlock FontWeight="SemiBold" Text="Transformación" />
+
+          <TextBlock Text="Posición (X,Y,Z)" />
+          <Grid ColumnDefinitions="*,6,*,6,*">
+            <TextBox Grid.Column="0" Text="{Binding PositionX, Mode=TwoWay}" />
+            <TextBox Grid.Column="2" Text="{Binding PositionY, Mode=TwoWay}" />
+            <TextBox Grid.Column="4" Text="{Binding PositionZ, Mode=TwoWay}" />
+          </Grid>
+
+          <TextBlock Text="Rotación ° (X,Y,Z)" />
+          <Grid ColumnDefinitions="*,6,*,6,*">
+            <TextBox Grid.Column="0" Text="{Binding RotationX, Mode=TwoWay}" />
+            <TextBox Grid.Column="2" Text="{Binding RotationY, Mode=TwoWay}" />
+            <TextBox Grid.Column="4" Text="{Binding RotationZ, Mode=TwoWay}" />
+          </Grid>
+
+          <TextBlock Text="Escala (X,Y,Z)" />
+          <Grid ColumnDefinitions="*,6,*,6,*">
+            <TextBox Grid.Column="0" Text="{Binding ScaleX, Mode=TwoWay}" />
+            <TextBox Grid.Column="2" Text="{Binding ScaleY, Mode=TwoWay}" />
+            <TextBox Grid.Column="4" Text="{Binding ScaleZ, Mode=TwoWay}" />
+          </Grid>
+
+          <Button Content="Aplicar transformación" Click="ApplyTransform_OnClick" />
+
+          <Grid ColumnDefinitions="*,6,*">
+            <Button Grid.Column="0" Content="Reset cámara" Click="ResetCamera_OnClick" />
+            <Button Grid.Column="2" Content="Focus seleccionado" Click="FocusSelected_OnClick" />
+          </Grid>
+          <Button Content="Frame All" Click="FrameAll_OnClick" />
+
+          <Button Content="Delete objeto" Click="DeleteObject_OnClick" />
+
+          <TextBlock TextWrapping="Wrap" Foreground="#666666" FontSize="12"
+                     Text="Controles cámara: RMB arrastrar=orbitar, MMB/Shift+LMB=pan, rueda=zoom. Click izquierdo = seleccionar objeto." />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <Border Grid.Column="2" Grid.Row="0" BorderThickness="1" BorderBrush="#D0D0D0" CornerRadius="8" Padding="0">
+      <render:GlViewport3DControl x:Name="ViewportControl" />
+    </Border>
+
+    <Grid Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="1" ColumnDefinitions="Auto,16,Auto,16,Auto,*">
+      <TextBlock VerticalAlignment="Center" Text="{Binding FpsText}" />
+      <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="{Binding SelectedText}" />
+      <TextBlock Grid.Column="4" VerticalAlignment="Center" Text="{Binding CurrentModeText}" />
+      <TextBlock Grid.Column="5" HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding StatusText}" Foreground="#5A5A5A" />
+    </Grid>
+  </Grid>
+</Window>

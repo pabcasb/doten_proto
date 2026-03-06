@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="QrGeneratorWpf.QrWindow"
+        Title="Generador QR"
+        Width="620"
+        Height="760"
+        MinWidth="500"
+        MinHeight="640">
+  <Grid Margin="16" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+    <TextBlock Grid.Row="0"
+               Margin="0,0,0,10"
+               FontSize="24"
+               FontWeight="SemiBold"
+               Text="Generar QR desde texto" />
+
+    <TextBox x:Name="InputTextBox"
+             Grid.Row="1"
+             Height="170"
+             Padding="10"
+             AcceptsReturn="True"
+             TextWrapping="Wrap"
+             Watermark="Escribe o arrastra texto/archivo para generar el QR"
+             TextChanged="InputTextBox_OnTextChanged" />
+
+    <Grid Grid.Row="2"
+          Margin="0,12,0,12"
+          ColumnDefinitions="Auto,12,Auto,20,Auto,12,Auto,*,Auto">
+      <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="Tamano:" />
+      <ComboBox x:Name="SizeComboBox" Grid.Column="2" Width="90" SelectedIndex="2" SelectionChanged="OptionChanged_OnSelectionChanged">
+        <ComboBoxItem Content="10" Tag="10" />
+        <ComboBoxItem Content="14" Tag="14" />
+        <ComboBoxItem Content="20" Tag="20" />
+        <ComboBoxItem Content="28" Tag="28" />
+      </ComboBox>
+
+      <TextBlock Grid.Column="4" VerticalAlignment="Center" Text="Correccion:" />
+      <ComboBox x:Name="EccComboBox" Grid.Column="6" Width="90" SelectedIndex="2" SelectionChanged="OptionChanged_OnSelectionChanged">
+        <ComboBoxItem Content="L" Tag="L" />
+        <ComboBoxItem Content="M" Tag="M" />
+        <ComboBoxItem Content="Q" Tag="Q" />
+        <ComboBoxItem Content="H" Tag="H" />
+      </ComboBox>
+
+      <Button Grid.Column="8" Padding="14,8" Content="Guardar PNG" Click="SaveButton_OnClick" />
+    </Grid>
+
+    <Button Grid.Row="3"
+            HorizontalAlignment="Left"
+            Padding="16,8"
+            Content="Generar QR"
+            Click="GenerateButton_OnClick" />
+
+    <Border Grid.Row="4"
+            Margin="0,12,0,0"
+            Padding="12"
+            BorderBrush="#D0D0D0"
+            BorderThickness="1"
+            CornerRadius="8">
+      <Image x:Name="QrImage" Width="360" Height="360" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+
+    <TextBlock x:Name="StatusTextBlock"
+               Grid.Row="5"
+               Margin="0,10,0,0"
+               Foreground="#5A5A5A"
+               Text="Escribe o arrastra texto para generar el QR." />
+  </Grid>
+</Window>

@@ -1,0 +1,83 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="QrGeneratorWpf.Prototypes.SpeechToText.SpeechPrototypeWindow"
+        Title="Speech To Text (Azure AI)"
+        Width="1080"
+        Height="760"
+        MinWidth="900"
+        MinHeight="620">
+  <Grid Margin="16" ColumnDefinitions="2.2*,14,1*" RowDefinitions="Auto,Auto,Auto,*,Auto,Auto,Auto">
+    <TextBlock Grid.Row="0" Grid.Column="0" FontSize="24" FontWeight="SemiBold" Text="Speech To Text (Azure AI)" />
+
+    <Grid Grid.Row="1" Grid.Column="0" Margin="0,10,0,0" ColumnDefinitions="Auto,10,150,20,Auto,10,Auto">
+      <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="Language:" />
+      <ComboBox x:Name="LanguageComboBox" Grid.Column="2" SelectedIndex="0">
+        <ComboBoxItem Content="Español" Tag="es-ES" />
+        <ComboBoxItem Content="Alemán" Tag="de-DE" />
+        <ComboBoxItem Content="Inglés" Tag="en-US" />
+      </ComboBox>
+
+      <CheckBox x:Name="AutoDetectCheckBox" Grid.Column="4" VerticalAlignment="Center" Content="Auto detect language" />
+      <TextBlock Grid.Column="6" VerticalAlignment="Center" Foreground="#666666" Text="(es-ES, de-DE, en-US)" />
+    </Grid>
+
+    <Grid Grid.Row="2" Grid.Column="0" Margin="0,10,0,0" ColumnDefinitions="Auto,10,Auto,24,Auto,10,Auto">
+      <Button Grid.Column="0" Padding="14,8" Content="Start Recording" Click="StartRecording_OnClick" />
+      <Button Grid.Column="2" Padding="14,8" Content="Stop Recording" Click="StopRecording_OnClick" />
+      <Button Grid.Column="4" Padding="14,8" Content="Start Real-Time Mode" Click="StartRealtime_OnClick" />
+      <Button Grid.Column="6" Padding="14,8" Content="Stop Real-Time" Click="StopRealtime_OnClick" />
+    </Grid>
+
+    <Border Grid.Row="3" Grid.Column="0" Margin="0,12,0,0" BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="8" Padding="10">
+      <Grid RowDefinitions="Auto,*">
+        <TextBlock Grid.Row="0" FontWeight="SemiBold" Text="TRANSCRIPTION" />
+        <ScrollViewer Grid.Row="1" Margin="0,8,0,0">
+          <StackPanel>
+            <TextBlock x:Name="FinalTranscriptTextBlock" TextWrapping="Wrap" Foreground="#222222" />
+            <TextBlock x:Name="PartialTranscriptTextBlock" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="#8A8A8A" FontStyle="Italic" />
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="4" Grid.Column="0" Margin="0,12,0,0" BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="8" Padding="10">
+      <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,14,Auto,14,Auto,28,Auto,8,100">
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="9" FontWeight="SemiBold" Text="ADVANCED OPTIONS" />
+
+        <CheckBox x:Name="ProfanityFilterCheckBox" Grid.Row="1" Grid.Column="0" Margin="0,8,0,0" Content="Profanity filter" />
+        <CheckBox x:Name="ShowTimestampsCheckBox" Grid.Row="1" Grid.Column="2" Margin="0,8,0,0" Content="Show timestamps" />
+        <CheckBox x:Name="PunctuationCheckBox" Grid.Row="1" Grid.Column="4" Margin="0,8,0,0" IsChecked="True" Content="Auto punctuation" />
+
+        <TextBlock Grid.Row="1" Grid.Column="6" Margin="0,8,0,0" VerticalAlignment="Center" Text="Silence timeout (s):" />
+        <TextBox x:Name="SilenceTimeoutTextBox" Grid.Row="1" Grid.Column="8" Margin="0,8,0,0" Text="3" />
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="5" Grid.Column="0" Margin="0,12,0,0" ColumnDefinitions="Auto,10,Auto,10,Auto,*,Auto">
+      <Button Grid.Column="0" Padding="14,8" Content="Copy to clipboard" Click="Copy_OnClick" />
+      <Button Grid.Column="2" Padding="14,8" Content="Export TXT" Click="Export_OnClick" />
+      <Button Grid.Column="4" Padding="14,8" Content="Clear" Click="Clear_OnClick" />
+      <TextBlock x:Name="StatusTextBlock" Grid.Column="6" VerticalAlignment="Center" Foreground="#5A5A5A" Text="Ready" />
+    </Grid>
+
+    <Border Grid.Row="0" Grid.Column="2" Grid.RowSpan="7" BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="8" Padding="10">
+      <Grid RowDefinitions="Auto,*">
+        <TextBlock Grid.Row="0" FontWeight="SemiBold" Text="SESSION HISTORY" />
+        <ListBox x:Name="HistoryListBox" Grid.Row="1" Margin="0,8,0,0" SelectionChanged="HistoryListBox_OnSelectionChanged">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Border Margin="0,4,0,4" Padding="8" BorderBrush="#E3E3E3" BorderThickness="1" CornerRadius="6">
+                <StackPanel>
+                  <TextBlock FontWeight="SemiBold" Text="{Binding DisplayTime}" />
+                  <TextBlock Foreground="#666666" Text="{Binding DisplayLanguage}" />
+                  <TextBlock Foreground="#666666" Text="{Binding DisplayDuration}" />
+                  <TextBlock Margin="0,4,0,0" Foreground="#777777" Text="{Binding Preview}" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>
